@@ -5,12 +5,19 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  StatusBar,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import NavComponent from './src/components/NavComponent';
+import ExpansesProvider from './src/store/expanse-context';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -27,12 +34,11 @@ function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <ExpansesProvider>
+      <View style={styles.container}>
+        <NavComponent />
+      </View>
+    </ExpansesProvider>
   );
 }
 
