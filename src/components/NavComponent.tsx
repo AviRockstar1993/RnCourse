@@ -9,6 +9,7 @@ import strings from '../constant/strings';
 import GlobalStyles from '../constant/colors';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import IconButtons from './UI/IconButtons';
+import SelfSignature from '../screens/SelfSignature';
 
 const Stack = createNativeStackNavigator();
 const BottomTab = createBottomTabNavigator();
@@ -52,6 +53,17 @@ const ExpansesOverView: any = () => {
           tabBarLabel: 'All',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="calendar" size={size} color={color} />
+          ),
+        }}
+      />
+      <BottomTab.Screen
+        name={strings.Signature}
+        component={SelfSignature}
+        options={{
+          title: strings.Signature,
+          tabBarLabel: 'Signature',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="pencil-outline" size={size} color={color} />
           ),
         }}
       />
