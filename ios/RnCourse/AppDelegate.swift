@@ -2,6 +2,7 @@ import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
+import RNBootSplash // ⬅️ add this import
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -31,12 +32,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     return true
   }
+
+  
 }
 
 class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
+
+    override func customize(_ rootView: RCTRootView) {
+    super.customize(rootView)
+    RNBootSplash.initWithStoryboard("BootSplash", rootView: rootView) // ⬅️ initialize the splash screen
+  }
   override func sourceURL(for bridge: RCTBridge) -> URL? {
     self.bundleURL()
   }
+
 
   override func bundleURL() -> URL? {
 #if DEBUG
