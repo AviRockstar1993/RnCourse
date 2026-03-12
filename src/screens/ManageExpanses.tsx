@@ -38,6 +38,8 @@ const ManageExpanses = ({ route }: any) => {
     }
     navigation.goBack();
   };
+
+  //for delete expanses
   const deleteExpanseHandler = () => {
     expansesCtx.deleteExpanse(expansesId);
     navigation.goBack();
